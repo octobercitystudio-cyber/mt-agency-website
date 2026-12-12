@@ -1,3 +1,5 @@
+import { englishPages } from '../src/seo/englishPages.js';
+import { englishPageSchema } from '../src/seo/englishPageSchema.js';
 import fs from 'node:fs/promises';
 import { getHeaderSocialLinks } from '../src/data/publicHeader.js';
 import { META_PIXEL_ID } from '../src/lib/metaPixel.js';
@@ -212,7 +214,7 @@ const portfolioReference = locale => `<section class="public-portfolio-page cont
   const href = item.projectUrl || item.embedUrl;
   return `<article class="public-work-item"><div class="public-work-media"><a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${referencePhoto(item.imageUrl || `https://img.youtube.com/vi/${(item.embedUrl || '').match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|embed\/|watch\?v=))([\w-]{11})/)?.[1] || ''}/hqdefault.jpg`, title)}</a></div><div class="public-work-copy"><span>${escapeHtml(item.category)}</span><h3><a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a></h3></div></article>`;
 }).join('')}</div></section>`;
-const studiosReference = locale => `<section class="reference-studio-locations container">${STUDIO_CATEGORIES.map(studio => `<a href="#studio-${studio.id}" class="reference-studio-location reference-glass"><h2>${escapeHtml(locale === 'en' ? studio.nameEn : studio.nameAr)}</h2></a>`).join('')}</section>${STUDIO_CATEGORIES.map(studio => `<section id="studio-${studio.id}" class="showcase-section container"><h2>${escapeHtml(locale === 'en' ? studio.nameEn : studio.nameAr)}</h2><div class="showcase-grid">${STUDIO_GALLERIES[studio.id].map(image=>`<a class="showcase-item" href="${escapeHtml(image.url)}" aria-label="${escapeHtml(`${locale === 'en' ? 'View full photo' : 'عرض الصورة كاملة'}: ${locale === 'en' ? image.altEn : image.alt}`)}">${referencePhoto(image.url, locale === 'en' ? image.altEn : image.alt)}</a>`).join('')}</div></section>`).join('')}`;
+const studiosReference = locale => locale === 'en' ? '<section class="reference-studio-locations container"><a class="reference-studio-location reference-glass" href="/en/services/studio-content-production/"><h2>Course filming in 6th of October City</h2></a><a class="reference-studio-location reference-glass" href="/en/services/podcast-production/"><h2>Podcast filming in Fifth Settlement</h2></a></section>' : `<section class="reference-studio-locations container">${STUDIO_CATEGORIES.map(studio => `<a href="#studio-${studio.id}" class="reference-studio-location reference-glass"><h2>${escapeHtml(locale === 'en' ? studio.nameEn : studio.nameAr)}</h2></a>`).join('')}</section>${STUDIO_CATEGORIES.map(studio => `<section id="studio-${studio.id}" class="showcase-section container"><h2>${escapeHtml(locale === 'en' ? studio.nameEn : studio.nameAr)}</h2><div class="showcase-grid">${STUDIO_GALLERIES[studio.id].map(image=>`<a class="showcase-item" href="${escapeHtml(image.url)}" aria-label="${escapeHtml(`${locale === 'en' ? 'View full photo' : 'عرض الصورة كاملة'}: ${locale === 'en' ? image.altEn : image.alt}`)}">${referencePhoto(image.url, locale === 'en' ? image.altEn : image.alt)}</a>`).join('')}</div></section>`).join('')}`;
 const contactReference = locale => {
   const en = locale === 'en'; const field = (label, name, type = 'text', required = false) => `<label>${label}<input name="${name}" type="${type}"${required ? ' required' : ''}></label>`;
   return `<section class="public-contact-workspace reference-contact-layout container"><aside class="public-contact-info reference-contact-panel" aria-label="${en ? 'Company contact information' : 'بيانات التواصل مع الشركة'}"><a class="public-contact-info__item" href="tel:${siteIdentity.telephone}" dir="ltr"><span><small>${en ? 'Primary phone' : 'الهاتف الرئيسي'}</small><strong>${siteIdentity.telephone}</strong></span></a><a class="public-contact-info__item" href="tel:${siteIdentity.secondaryTelephone}" dir="ltr"><span><small>${en ? 'Secondary phone' : 'هاتف إضافي'}</small><strong>${siteIdentity.secondaryTelephone}</strong></span></a><a class="public-contact-info__item" href="mailto:${siteIdentity.email}"><span><small>${en ? 'Email' : 'البريد الإلكتروني'}</small><strong>${siteIdentity.email}</strong></span></a><p>${escapeHtml(siteIdentity.address[locale])}</p>${socialLinksMarkup(locale,true)}</aside><div class="public-contact-form"><h2>${en ? 'Project inquiry' : 'استفسار عن مشروع'}</h2><form action="mailto:${siteIdentity.email}" method="post" enctype="text/plain">${field(en ? 'Name' : 'الاسم','Name','text',true)}${field(en ? 'Email' : 'البريد الإلكتروني','Email','email',true)}${field(en ? 'Phone' : 'رقم الهاتف','Phone','tel')}<label>${en ? 'Choose a service' : 'اختر الخدمة'}<select name="Service"><option value="">—</option>${publicServiceCatalog.map(service=>`<option value="${service.slug}">${escapeHtml(service[locale].title)}</option>`).join('')}</select></label><label class="public-contact-form__message">${en ? 'What are you planning?' : 'ما الذي تخطط له؟'}<textarea name="Message" rows="5" required></textarea></label><button class="public-solid-button" type="submit">${en ? 'Prepare email' : 'تجهيز الرسالة'}</button></form></div></section>`;
@@ -220,7 +222,7 @@ const contactReference = locale => {
 const serviceReferenceHero = (page, locale) => {
   const copy = page[locale]; const service = page.service; const layout = serviceVisualLayouts[service.slug]; const en = locale === 'en';
   const primaryHref = layout.variant === 'education' ? EDUCATIONAL_BOOKING_TARGET : languagePath(locale, '/contact/?service='+service.slug);
-  const primaryLabel = layout.variant === 'education' ? educationalServiceBookingCopy[locale].action : en ? 'Request a quote' : 'اطلب عرض سعر';
+  const primaryLabel = en ? service.en.action : layout.variant === 'education' ? educationalServiceBookingCopy[locale].action : 'اطلب عرض سعر';
   const work = getServicePortfolio(VERIFIED_PORTFOLIO, service); const hasPartner = service.slug === AL_MAJD_SOCIAL_PARTNER.serviceSlug;
   const image = layout.variant === 'web'
     ? `<div class="sd-hero__visual sd-device-composition"><div class="sd-desktop-screen"><div class="sd-window-chrome" aria-hidden="true"><i></i><i></i><i></i><b></b></div><img src="${escapeHtml(layout.desktopPreview)}" alt="${en ? 'QP Shoes Store — desktop view' : 'متجر قصر الملكة — عرض الكمبيوتر'}" width="1440" height="810" loading="eager" fetchpriority="high" decoding="async"></div><div class="sd-phone-screen" aria-hidden="true"><img src="${escapeHtml(layout.mobilePreview)}" alt="" width="390" height="780" loading="eager" decoding="async"></div></div>`
@@ -256,7 +258,9 @@ const referenceServiceContent = (page, locale) => {
 };
 const visiblePage = (page, locale) => {
   const copy = page[locale];
-  const shell = (classes, content) => `<div class="app-container public-site-shell">${navigation(locale,page.path)}<main id="main-content" class="${classes}">${content}</main>${footerMarkup(locale)}</div>`;
+  const questions = locale === 'en' && englishPages[page.path]?.faq;
+  const answers = questions ? '<section class="public-faq container" aria-label="Common questions"><h2>Common questions</h2><div>' + questions.map(([q,a]) => '<details><summary>' + escapeHtml(q) + '</summary><p>' + escapeHtml(a) + '</p></details>').join('') + '</div></section>' : '';
+  const shell = (classes, content) => `<div class="app-container public-site-shell">${navigation(locale,page.path)}<main id="main-content" class="${classes}">${content}${answers}</main>${footerMarkup(locale)}</div>`;
   if (page.path === '/') return shell('public-home-page reference-home',goldHomeHero(locale)+educationalBookingContent(locale)+servicesList(locale)+podcastGalleryContent(locale, 'studio', true));
   if (page.service) { const layout=serviceVisualLayouts[page.service.slug]; return shell(`public-page service-detail-page reference-service sd--${layout.variant}`,serviceReferenceHero(page,locale)+(page.service.slug === REMOTE_EDITING_SERVICE ? remoteVideoEditingContent(locale) : '')+(layout.variant === 'education' ? educationalServiceBookingContent(locale) : '')+(layout.variant === 'ai' ? aiPlatformsContent(locale) : '')+(layout.variant === 'podcast' ? podcastGalleryContent(locale) : '')+referenceServiceContent(page,locale)); }
   const kind = page.path.split('/').filter(Boolean)[0];
@@ -267,7 +271,9 @@ const visiblePage = (page, locale) => {
 
 
 for (const page of commonPages) {
-  for (const locale of ['ar', 'en']) page[locale].description = publicPageDescriptions[page.path][locale];
+  page.ar.description = publicPageDescriptions[page.path].ar;
+  const english = englishPages[page.path];
+  Object.assign(page.en, { title: english.title, h1: english.heading, description: english.description, summary: english.description });
 }
 
 const schemaGraph = (page, locale, canonical) => {
@@ -277,9 +283,10 @@ const schemaGraph = (page, locale, canonical) => {
     '@type': page.path === '/about/' ? 'AboutPage' : page.path === '/contact/' ? 'ContactPage' : page.path === '/services/' || page.path === '/portfolio/' ? 'CollectionPage' : 'WebPage',
     '@id': `${canonical}#webpage`, url: canonical, name: copy.title, description: copy.description, inLanguage: locale === 'en' ? 'en-EG' : 'ar-EG', about: { '@id': organizationId },
   }];
+  if (locale === 'en') graph[1] = englishPageSchema(page.path, canonical, copy.title, copy.description);
   if (page.path === '/') graph.unshift({ '@type': 'WebSite', '@id': websiteId, url: siteIdentity.url, name: siteIdentity.name, alternateName: siteIdentity.alternateName, publisher: { '@id': organizationId }, inLanguage: ['ar-EG', 'en-EG'] });
   if (page.service) {
-    graph.push({ '@type': 'Service', '@id': `${canonical}#service`, name: page[locale].h1, serviceType: page.service[locale].serviceType || page[locale].h1, description: copy.description, url: canonical, image: absoluteUrl(page.service.heroImage), inLanguage: locale === 'en' ? 'en-EG' : 'ar-EG', provider: { '@id': organizationId }, areaServed: organization.areaServed, ...serviceLocationSchema(page.service.slug, locale) });
+    graph.push({ '@type': 'Service', '@id': `${canonical}#service`, name: page[locale].h1, serviceType: page.service[locale].serviceType || page[locale].h1, description: copy.description, url: canonical, image: absoluteUrl(page.service.heroImage), ...(locale === 'en' ? { mainEntityOfPage: { '@id': canonical + '#webpage' } } : { inLanguage: 'ar-EG' }), provider: { '@id': organizationId }, areaServed: organization.areaServed, ...serviceLocationSchema(page.service.slug, locale) });
     graph.push({ '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [
       { '@type': 'ListItem', position: 1, name: locale === 'en' ? 'Home' : 'الرئيسية', item: absoluteUrl(languagePath(locale, '/')) },
       { '@type': 'ListItem', position: 2, name: locale === 'en' ? 'Services' : 'الخدمات', item: absoluteUrl(languagePath(locale, '/services/')) },

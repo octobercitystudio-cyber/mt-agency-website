@@ -1,3 +1,4 @@
+import EnglishPageQuestions from '../components/EnglishPageQuestions';
 import { Suspense, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 import Hero from '../components/Hero';
@@ -27,6 +28,7 @@ export default function HomePage() {
       <Services />
       <Portfolio />
       <PodcastStudioGallery sectionId="studio" showExploreLink />
+      {isEnglish && <EnglishPageQuestions path="/" />}
       <Contact />
     </Suspense>
   </main>;

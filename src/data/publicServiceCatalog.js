@@ -18,14 +18,22 @@ export const publicServiceCatalog = [
     serviceType: 'تصوير المحتوى التعليمي والمحاضرات والكورسات',
     seoTitle: 'تصوير محتوى تعليمي وكورسات في 6 أكتوبر | حجز أونلاين', metaDescription: 'تصوير دروس ومحاضرات وكورسات في استديو مجهز بالصوت والشاشة التفاعلية في 6 أكتوبر. اختر الباقة والمواعيد وأرسل طلب الحجز أونلاين من حسابك.', keywords: ['استوديو تصوير في القاهرة', 'تصوير كورسات', 'تصوير محتوى تعليمي', 'تصوير محاضرات', 'حجز استديو أونلاين', 'استديو تصوير تعليمي في 6 أكتوبر'],
   }, {
+    action: "Request a course filming session",
+    pageHeading: "Film your online course in 6th of October City",
     title: "Educational Content and Course Filming", navLabel: 'Educational Filming', eyebrow: 'For teachers, lecturers and course creators',
-    heroSummary: "Film lessons, lectures and courses in a studio with cameras, sound and an interactive smartboard. Choose your package and session times, then send an online booking request from your account.", cardSummary: "Lesson, lecture and course filming with online booking requests.",
+    heroSummary: "Record lessons and lectures in a Giza studio with sound, lighting and an interactive board. Compare filming options and request a session online.", cardSummary: "Lesson, lecture and course filming with online booking requests.",
     heroAlt: 'A 3D content studio equipped with a cinema camera, production lighting and monitor.',
     deliverables: ["Studio, lighting and sound setup for educational filming","Lesson and lecture filming with the interactive smartboard as needed","Organized recording files, with editing by agreement"],
     suitableFor: ['Teachers and lecturers', 'Trainers and course creators', 'Doctors and experts producing educational content', 'Learning platforms and company training programs'],
-    faq: [['Is the minimum booking one hour?', 'Yes. Additional time can be calculated in quarter- or half-hour increments by agreement.'], ['Is editing included?', 'You can receive organized raw footage or add editing and visual branding to the scope.'], ['How do I book filming online?', 'Select “Book your filming online”, then log in or create an account. Choose a filming plan and session times, review the cost and payment instructions, attach the required transfer receipt and send your request.'], ['Is my session confirmed when I submit the request?', 'No. Selected sessions are proposed until the team reviews the request and payment and approves the booking. You can track your request from your account.']],
+    faq: [
+      ['Is the minimum booking one hour?', 'Yes. Additional time can be calculated in quarter- or half-hour increments by agreement.'],
+      ['Is editing included?', 'You can receive organized raw footage or add editing and visual branding to the scope.'],
+      ['How do I book filming online?', 'Select “Book your filming online”, then log in or create an account. Choose a filming plan and session times, review the cost and payment instructions, attach the required transfer receipt and send your request.'],
+      ["Can I record a course one lesson at a time?","Plan the shoot around your lesson outline. Book studio time for the lessons you want to record, then choose organized raw footage or agree an editing scope before the session."],
+      ["When is my online booking confirmed?","Choose a plan and proposed times, review the cost and payment instructions, and send the requested receipt. The team confirms the session after reviewing your request."],
+    ],
     serviceType: 'Educational content, lecture and course filming',
-    seoTitle: 'Educational Filming in 6th of October | Online Booking', metaDescription: 'Film lessons, lectures and courses in a 6th of October studio with sound and an interactive smartboard. Choose a package and request session times online.', keywords: ['Cairo content studio', 'course filming', 'educational video production', 'lecture filming', 'online studio booking', 'educational filming studio 6th of October'],
+    seoTitle: "Course Filming Studio in 6th of October City", metaDescription: "Record lessons and lectures in a Giza studio with sound, lighting and an interactive board. Compare filming options and request a session online.", keywords: ['Cairo content studio', 'course filming', 'educational video production', 'lecture filming', 'online studio booking', 'educational filming studio 6th of October'],
   }),
   entry('reels-production', 'reels', 'Smartphone', 'production', ['reels'], '/service-heroes/reels-production.webp', {
     title: "تصوير ومونتاج ريلز", navLabel: 'تصوير الريلز', eyebrow: 'محتوى قصير يلفت من أول ثانية',
@@ -37,14 +45,20 @@ export const publicServiceCatalog = [
     serviceType: 'تصوير ومونتاج الريلز والفيديوهات القصيرة',
     seoTitle: 'تصوير ومونتاج ريلز في 6 أكتوبر والجيزة', metaDescription: 'تصوير ومونتاج ريلز وفيديوهات قصيرة للبراندات والخبراء في 6 أكتوبر والجيزة، من الأفكار والهوكس حتى النسخ الجاهزة للنشر.', keywords: ['تصوير ريلز احترافي', 'مونتاج ريلز', 'فيديوهات قصيرة', 'صناعة محتوى سوشيال ميديا'],
   }, {
+    action: "Plan a reels shoot",
+    pageHeading: "Reels for brands, educators and business owners",
     title: "Reels Filming and Editing", navLabel: 'Reels Production', eyebrow: 'Short content that earns attention',
-    heroSummary: "We plan and film a batch of Reels, then deliver vertical videos ready to publish. Pricing depends on the number of videos and production scope.", cardSummary: "Ideas, filming and editing for short videos.",
+    heroSummary: "Plan and film vertical videos for your business in Giza. Choose the number of reels, agree on scripts and captions, and receive edits for your social channels.", cardSummary: "Ideas, filming and editing for short videos.",
     heroAlt: 'A 3D vertical phone, compact camera, ring light and short-form editing timeline.',
     deliverables: ["Ideas and short scripts by agreement","A shoot for the agreed video count","Vertical edits, captions and publish-ready files"],
     suitableFor: ['Brands and retailers', 'Doctors and experts', 'Restaurants and local services', 'Personal creators'],
-    faq: [['Is pricing based on shoot time?', 'The shoot receives a calendar slot, while the core price is based on reel count and scope.'], ['Do you write the ideas?', 'Yes. Research, ideas and concise scripts can be included.']],
+    faq: [
+      ['Do you write the ideas?', 'Yes. Research, ideas and concise scripts can be included.'],
+      ["What should a business prepare for a reels shoot?","Choose one audience and one action for each reel. Bring the products, demonstrations or talking points you want on camera. Agree on opening lines, shot order and captions before filming multiple clips in one session."],
+      ["How are reels priced?","The quote depends on the number of finished reels and the work involved in scripting, filming and editing. Include your target platforms when requesting a quote."],
+    ],
     serviceType: 'Reels and short-form video production',
-    seoTitle: 'Reels Production in 6th of October and Giza', metaDescription: 'Reels and short-form video production for brands and experts in 6th of October and Giza, from ideas and hooks to publish-ready vertical edits.', keywords: ['professional reels production', 'reels editing', 'short-form video', 'social video production'],
+    seoTitle: "Reels & Short-Form Video Production in Giza", metaDescription: "Plan and film vertical videos for your business in Giza. Choose the number of reels, agree on scripts and captions, and receive edits for your social channels.", keywords: ['professional reels production', 'reels editing', 'short-form video', 'social video production'],
   }),
   entry('commercial-video-production', 'advertising', 'Clapperboard', 'production', ['video'], '/service-heroes/commercial-video-production.webp', {
     "title": "تصوير إعلانات وفيديوهات تعريفية",
@@ -113,10 +127,12 @@ export const publicServiceCatalog = [
         "تصوير إعلانات تجارية في القاهرة"
     ]
 }, {
+    action: "Discuss a commercial shoot",
+    pageHeading: "Video advertising for companies, factories and products",
     "title": "Commercial and Corporate Video Production",
     "navLabel": "Commercial Video",
     "eyebrow": "Production shaped around your business",
-    "heroSummary": "We film commercials and profile videos for products, companies and factories in studio or on location. Editing and agreed delivery formats are included in the scope.", cardSummary: "Commercials and profile videos for products and businesses.",
+    "heroSummary": "Commission a product commercial, factory film or company profile in Egypt. Plan the story, shoot on location and agree on edits for presentations and campaigns.", cardSummary: "Commercials and profile videos for products and businesses.",
     "heroAlt": "A 3D commercial film set with cinema camera, product pedestal, clapperboard and lights.",
     "deliverables": ["Concept, script and shoot plan by agreement","Product, service or workplace filming","Editing, sound and color finishing","Agreed formats for websites and social platforms"],
     "suitableFor": ["Companies and brands", "Factories and industrial businesses", "Doctors, clinics and medical centers"],
@@ -151,21 +167,20 @@ export const publicServiceCatalog = [
         ],
 
     },
-    "faq": [[
+    "faq": [
+      [
             "Can you film inside our factory or office?",
             "Yes, subject to project needs and location availability. We define the scenes and spaces and coordinate the schedule, lighting and sound setup with the site contact before production."
-        ], [
-            "What is the difference between a commercial and a corporate profile?",
-            "A commercial focuses on a product, service and campaign message. A corporate profile explains the company identity, team, capabilities and working methods. Both formats and shorter versions can be included in an agreed scope."
-        ], [
-            "How much does a commercial or factory profile video cost?",
-            "There is no single price for every project. Cost depends on the concept, locations, filming days, crew, equipment, editing and deliverables. Send your business description, objective and filming location for a clear quotation before work begins."
-        ], [
+        ],
+      [
             "Are scriptwriting and editing included?",
             "The scope can cover the concept, script, preparation, filming, editing, color and sound finishing. The quotation specifies whether captions, voice-over and graphics are included."
-        ]],
-    "seoTitle": "Corporate & Factory Video Production in Giza",
-    "metaDescription": "Multi Task Agency films commercial, corporate, factory and product videos for businesses, clinics and law firms in 6th of October, Giza and Cairo. Request a quote.",
+        ],
+      ["Should we commission a product ad or a company profile?","A product ad shows one benefit in use and gives the viewer a reason to act. A company profile introduces the team, facilities and process. For a factory, start with the production stages buyers need to see before requesting a quote."],
+      ["What affects the production budget?","Locations, shooting time, crew, product preparation and the number of final edits shape the quote. Specify whether you need a sales presentation, a website film or several campaign formats."],
+    ],
+    "seoTitle": "Commercial & Corporate Video Production in Egypt",
+    "metaDescription": "Commission a product commercial, factory film or company profile in Egypt. Plan the story, shoot on location and agree on edits for presentations and campaigns.",
     "keywords": [
         "commercial video production Giza",
         "corporate video production Egypt",
@@ -187,14 +202,22 @@ export const publicServiceCatalog = [
     faq: [['أين يقع استديو تصوير البودكاست؟', 'استديو تصوير البودكاست والمحتوى موجود في التجمع الخامس، القاهرة الجديدة. مقر شركة Multi Task Agency في مدينة 6 أكتوبر، الجيزة.'], ['هل يمكن تصوير محتوى غير البودكاست في الاستديو؟', 'يمكن تصوير المقابلات ومحتوى الخبراء ومقاطع السوشيال ميديا. أرسل تفاصيل فكرتك لتحديد تجهيز التصوير والمخرجات المناسبة.'], ['كيف أطلب حجز استديو البودكاست في التجمع الخامس؟', 'تواصل معنا أو أرسل طلب عرض سعر موضحًا الموعد المقترح وعدد المشاركين ومدة التصوير والمخرجات المطلوبة، لتأكيد التوافر وتفاصيل الحجز.'], ['هل يمكن الحجز بدون مونتاج؟', 'نعم، يمكن حجز وقت الاستديو والتسجيل فقط أو إضافة باقة ما بعد الإنتاج.'], ['كم كاميرا تستخدمون؟', 'يحدد العدد حسب عدد الضيوف والشكل المطلوب للمونتاج.'], ['هل تستخرجون ريلز من الحلقة؟', 'يمكن إضافة حزمة مقاطع قصيرة مترجمة وجاهزة للنشر.']],
     seoTitle: 'استديو بودكاست وتصوير محتوى في التجمع الخامس', metaDescription: 'استديو لتصوير البودكاست والمحتوى في التجمع الخامس، القاهرة الجديدة. تسجيل صوت وصورة متعدد الكاميرات، مونتاج حلقات ومقاطع قصيرة حسب الاتفاق. استفسر عن الحجز.', keywords: ['استديو بودكاست في التجمع الخامس', 'تصوير بودكاست التجمع الخامس', 'استوديو بودكاست القاهرة الجديدة', 'تصوير محتوى في التجمع الخامس', 'مونتاج بودكاست'],
   }, {
+    action: "Check podcast studio availability",
     title: "Video Podcast Production", navLabel: 'Podcast Production', eyebrow: 'Sound and picture worthy of the conversation',
-    pageHeading: 'Podcast & Content Studio in Fifth Settlement',
-    heroSummary: "Film podcasts, interviews and social media content at our studio in Fifth Settlement, New Cairo, with clear audio and multiple cameras. Receive raw files or add episode editing and short clips by agreement.", cardSummary: "Record video podcasts with optional editing.",
+    pageHeading: "Record a video podcast in Fifth Settlement",
+    heroSummary: "Explore the podcast studio in Fifth Settlement, New Cairo. Request multi-camera recording, raw footage, episode editing or captioned clips for your show.", cardSummary: "Record video podcasts with optional editing.",
     heroAlt: 'A 3D acoustic podcast room with two microphones, headphones and a production camera.',
     deliverables: ["Studio, microphones and suitable cameras","Audio and video recording","Episode editing or short clips by agreement"],
     suitableFor: ['Interview shows', 'Corporate podcasts', 'Educational conversations', 'Filmed podcast seasons'],
-    faq: [['Where is the podcast studio located?', 'The podcast and content studio is in Fifth Settlement, New Cairo. Multi Task Agency headquarters remain in 6th of October City, Giza.'], ['Can we film other content at the studio?', 'You can film interviews, expert content and social media clips. Share your idea to agree on the filming setup and deliverables.'], ['How do I request a booking in Fifth Settlement?', 'Contact us or request a quote with your preferred date, participant count, filming duration and deliverables so we can confirm availability and booking details.'], ['Can we book recording without editing?', 'Yes. Book the studio and recording only, or add post-production.'], ['How many cameras are used?', 'Coverage depends on guest count and the preferred editing style.'], ['Can you create Reels from the episode?', 'Yes. Add captioned, publish-ready short clips.']],
-    seoTitle: 'Podcast & Content Studio in Fifth Settlement, New Cairo', metaDescription: 'Film podcasts and content in Fifth Settlement, New Cairo. Multi-camera recording, episode editing and short clips by agreement. Ask about studio availability.', keywords: ['podcast studio Fifth Settlement', 'podcast filming New Cairo', 'content studio Fifth Settlement', 'podcast recording New Cairo', 'podcast editing'],
+    faq: [
+      ['Can we film other content at the studio?', 'You can film interviews, expert content and social media clips. Share your idea to agree on the filming setup and deliverables.'],
+      ['How do I request a booking in Fifth Settlement?', 'Contact us or request a quote with your preferred date, participant count, filming duration and deliverables so we can confirm availability and booking details.'],
+      ['How many cameras are used?', 'Coverage depends on guest count and the preferred editing style.'],
+      ['Can you create Reels from the episode?', 'Yes. Add captioned, publish-ready short clips.'],
+      ["Where can I film a two-person podcast in New Cairo?","Multi Task Agency offers podcast filming in Fifth Settlement, New Cairo. Send the guest count, preferred date and recording length so the team can confirm the setup and availability. The agency office is in 6th of October City, Giza."],
+      ["Can I book recording only?","Yes. Request studio recording and raw footage, or include an edited episode and short clips. Agree on camera coverage and deliverables before confirming the session."],
+    ],
+    seoTitle: "Podcast Studio in Fifth Settlement, New Cairo", metaDescription: "Explore the podcast studio in Fifth Settlement, New Cairo. Request multi-camera recording, raw footage, episode editing or captioned clips for your show.", keywords: ['podcast studio Fifth Settlement', 'podcast filming New Cairo', 'content studio Fifth Settlement', 'podcast recording New Cairo', 'podcast editing'],
   }),
   entry('event-coverage', 'event_coverage', 'CalendarRange', 'production', ['video'], '/service-heroes/event-coverage.webp', {
     title: "تغطية الفعاليات والمؤتمرات", navLabel: 'تغطية الفعاليات', eyebrow: 'لا نفوّت اللحظة التي تحكي الحدث',
@@ -205,13 +228,20 @@ export const publicServiceCatalog = [
     faq: [['هل توفرون تصويرًا فوتوغرافيًا وفيديو؟', 'يمكن تخصيص الفريق ليغطي أحدهما أو كليهما.'], ['هل يمكن تسليم محتوى أثناء الحدث؟', 'نعم، عند التخطيط المسبق يمكن تجهيز مواد سريعة للنشر في نفس اليوم.'], ['هل التغطية داخل القاهرة فقط؟', 'نحدد الموقع والسفر واللوجستيات ضمن عرض مخصص لكل حدث.']],
     seoTitle: 'تصوير وتغطية فعاليات ومؤتمرات في الجيزة', metaDescription: 'تغطية إيفنتات ومؤتمرات وافتتاحات في الجيزة والقاهرة بالفيديو والصور، مع highlights ومحتوى سريع للسوشيال.', keywords: ['تصوير فعاليات', 'تغطية إيفنتات', 'تصوير مؤتمرات', 'فيديو highlights'],
   }, {
+    action: "Request event coverage",
+    pageHeading: "Photo and video coverage for conferences and events",
     title: "Event and Conference Coverage", navLabel: 'Event Coverage', eyebrow: 'We capture the moments that tell the event',
-    heroSummary: "We cover conferences and launches with photo and video. Choose the photos, highlight film and fast-turnaround content your event needs.", cardSummary: "Photo and video coverage for events and conferences.",
+    heroSummary: "Book event photography and conference filming in Cairo and Giza. Plan coverage of talks, guests and exhibits, with highlight edits and social clips by agreement.", cardSummary: "Photo and video coverage for events and conferences.",
     heroAlt: 'A 3D conference stage, audience and professional camera capturing the event.',
     deliverables: ["Coverage plan based on the event schedule","Photo and video by scope","Highlight film or rapid edits by agreement"],
     suitableFor: ['Conferences and exhibitions', 'Openings and product launches', 'Corporate events', 'Celebrations and community programs'],
-    faq: [['Do you provide both photo and video?', 'The crew can be scoped for either or both.'], ['Can you deliver during the event?', 'With advance planning, rapid same-day social assets are available.'], ['Do you cover outside Cairo?', 'Location, travel and logistics are included in a custom event quotation.']],
-    seoTitle: 'Event and Conference Video Coverage in Cairo', metaDescription: 'Professional event and conference coverage in Cairo and Giza with photography, highlight films and fast social content.', keywords: ['event coverage', 'conference filming', 'event photography', 'highlight video'],
+    faq: [
+      ['Do you provide both photo and video?', 'The crew can be scoped for either or both.'],
+      ['Do you cover outside Cairo?', 'Location, travel and logistics are included in a custom event quotation.'],
+      ["How should we brief a conference film crew?","Share the running order, venue layout, simultaneous sessions and the speakers or sponsors you need to feature. A written shot list helps the team allocate cameras and distinguish full talk recordings from highlights."],
+      ["Can we receive clips during the event?","Same-day social edits can be arranged in advance. Agree on the required clips, approval contact and delivery windows before the event."],
+    ],
+    seoTitle: "Event Photography & Conference Filming in Cairo", metaDescription: "Book event photography and conference filming in Cairo and Giza. Plan coverage of talks, guests and exhibits, with highlight edits and social clips by agreement.", keywords: ['event coverage', 'conference filming', 'event photography', 'highlight video'],
   }),
   entry('social-media-management', 'social_media', 'Share2', 'marketing', ['design'], '/service-heroes/social-media-management.webp', {
     title: "إدارة منصات التواصل الاجتماعي", navLabel: 'إدارة السوشيال ميديا', eyebrow: 'حضور مستمر بدل النشر العشوائي',
@@ -223,14 +253,21 @@ export const publicServiceCatalog = [
     serviceType: 'إدارة السوشيال ميديا وصناعة المحتوى',
     seoTitle: 'شركة إدارة سوشيال ميديا في 6 أكتوبر والجيزة', metaDescription: 'إدارة صفحات السوشيال ميديا للشركات في 6 أكتوبر والجيزة: استراتيجية وخطة محتوى وكتابة وتصميم منشورات ونشر وتقارير وإعلانات ممولة اختيارية.', keywords: ['إدارة السوشيال ميديا', 'صناعة المحتوى', 'خطة محتوى', 'تصميم بوستات'],
   }, {
+    action: "Discuss monthly content management",
+    pageHeading: "Content planning and social media management",
     title: "Social Media Management", navLabel: 'Social Media', eyebrow: 'A consistent presence, not random posting',
-    heroSummary: "We manage content from planning, copy and design to publishing and performance reports. The proposal sets post volume, channels and community tasks.", cardSummary: "Content planning, posts, publishing and reports.",
+    heroSummary: "Plan your monthly social content with a Giza agency. Agree on platforms, writing, design, approvals and publishing, then review enquiries and campaign performance.", cardSummary: "Content planning, posts, publishing and reports.",
     heroAlt: 'A 3D phone, content calendar, post cards and analytics shapes for social media management.',
     deliverables: ["Content plan and calendar","Copy and design for agreed posts","Publishing and performance reports","Paid ads or community management by agreement"],
     suitableFor: ['Startups', 'Clinics and service brands', 'Restaurants and retailers', 'Multi-platform brands'],
-    faq: [['Are all packages the same?', 'No. Scope changes by platforms, post and design volume, ads and support needs.'], ['Are paid ads included?', 'Campaign management and media budget can be added as clear separate items.'], ['How do I follow progress?', 'Project stages, financial status and updates are visible in the client dashboard.']],
+    faq: [
+      ['Are all packages the same?', 'No. Scope changes by platforms, post and design volume, ads and support needs.'],
+      ['How do I follow progress?', 'Project stages, financial status and updates are visible in the client dashboard.'],
+      ["What goes into a monthly social media plan?","Start with the audience, offers and channels that matter to the business. Build a calendar of posts around them, agree on who approves each asset, and review the enquiries or actions that follow publication."],
+      ["Does content management include ad spend?","Ask for the content scope, campaign management and media budget to be itemized. The cost of buying advertising depends on the campaign you choose to run."],
+    ],
     serviceType: 'Social media management and content production',
-    seoTitle: 'Social Media Management in 6th of October and Giza', metaDescription: 'Social media management for businesses in 6th of October and Giza, with strategy, content planning, copywriting, post design, publishing, reporting and optional paid campaigns.', keywords: ['social media management', 'content strategy', 'post design', 'paid social campaigns'],
+    seoTitle: "Social Media Management for Businesses in Giza", metaDescription: "Plan your monthly social content with a Giza agency. Agree on platforms, writing, design, approvals and publishing, then review enquiries and campaign performance.", keywords: ['social media management', 'content strategy', 'post design', 'paid social campaigns'],
   }),
   entry('creative-design-branding', 'creative_design', 'Palette', 'marketing', ['design'], '/service-heroes/creative-design-branding.webp', {
     title: "المونتاج والجرافيكس وتصميم الهوية", navLabel: 'المونتاج والجرافيكس وتصميم الهوية', eyebrow: 'تصميم وفيديو يعبران عن علامتك',
@@ -242,14 +279,23 @@ export const publicServiceCatalog = [
     serviceType: 'المونتاج والجرافيكس وتصميم الهوية',
     seoTitle: 'المونتاج والجرافيكس وتصميم الهوية في 6 أكتوبر', metaDescription: 'تصميم هوية بصرية ولوجو في 6 أكتوبر والجيزة، ومونتاج فيديو عن بُعد للعملاء داخل مصر وخارجها. مراجعة اللقطات والتعديلات والتسليم أونلاين حسب الاتفاق.', keywords: ['تصميم هوية بصرية', 'تصميم لوجو', 'براندنج', 'تصميمات سوشيال ميديا', 'مونتاج فيديو', 'مونتاج فيديو في 6 أكتوبر', 'مونتاج فيديو عن بعد', 'مونتاج فيديو خارج مصر'],
   }, {
+    action: "Send an editing or design brief",
+    pageHeading: "Remote video editing, graphic design and brand identity",
     title: "Video Editing, Graphics and Brand Identity Design", navLabel: 'Video Editing, Graphics & Branding', eyebrow: 'Design and video that reflect your brand',
-    heroSummary: "We design logos, visual identities, social templates and print materials, and edit videos from your existing footage. Designs, formats and video versions are agreed within the project scope.", cardSummary: "Brand identities, design assets and video editing.",
+    heroSummary: "Send footage for remote video editing from Egypt or abroad, or commission graphics and brand identity design. Agree on formats, revisions and handover files.", cardSummary: "Brand identities, design assets and video editing.",
     heroAlt: 'A 3D pen tablet, geometric identity guides and color swatches for creative branding.',
     deliverables: ["Visual direction and logo by agreement","Color, typography and usage rules","Brand files and agreed templates or print items","Video editing, sound, color, captions and delivery versions by agreement"],
     suitableFor: ['New brands', 'Brand refreshes', 'Campaigns and events', 'Teams that need consistent templates', 'Businesses and creators with footage to edit'],
-    faq: [['Can you design only a logo?', 'Yes, though a small system covering color, type and usage creates more value.'], ['Which files are delivered?', 'The package defines digital, print and template formats, plus final video sizes and formats when editing is included.'], ['Can you design monthly posts?', 'Yes. Branding can connect to ongoing content design or social media management.'], ['Can I request editing without filming?', 'Yes. We review your footage and agree on video length, editing style, sound and color work, captions, revisions and delivery versions before starting.'], remoteVideoEditingCopy.en.faq],
+    faq: [
+      ['Can you design only a logo?', 'Yes, though a small system covering color, type and usage creates more value.'],
+      ['Which files are delivered?', 'The package defines digital, print and template formats, plus final video sizes and formats when editing is included.'],
+      ['Can you design monthly posts?', 'Yes. Branding can connect to ongoing content design or social media management.'],
+      ['Can I request editing without filming?', 'Yes. We review your footage and agree on video length, editing style, sound and color work, captions, revisions and delivery versions before starting.'],
+      ["Can I work with a video editor in Egypt from overseas?","Yes. Share your footage, references and intended publishing platforms. Agree on the first cut, review rounds and final exports, then give timestamped feedback so changes can be checked against the same edit."],
+      ["What should a brand identity brief include?","Explain your audience, how the brand should be perceived and where the identity will appear. List the logo variants, graphics, templates and usage guide you need in the handover."],
+    ],
     serviceType: 'Video Editing, Graphics and Brand Identity Design',
-    seoTitle: 'Video Editing, Graphics & Brand Identity Design in Giza', metaDescription: 'Logo and brand identity design in Giza and 6th of October, plus remote video editing for clients in Egypt and abroad. Online review and agreed file delivery.', keywords: ['brand identity design', 'logo design', 'branding', 'social media design', 'video editing', 'video editing Giza', 'remote video editing', 'online video editing'],
+    seoTitle: "Video Editing, Graphic Design & Brand Identity in Egypt", metaDescription: "Send footage for remote video editing from Egypt or abroad, or commission graphics and brand identity design. Agree on formats, revisions and handover files.", keywords: ['brand identity design', 'logo design', 'branding', 'social media design', 'video editing', 'video editing Giza', 'remote video editing', 'online video editing'],
   }),
   entry('web-design-development', 'website', 'MonitorSmartphone', 'digital', ['web'], '/service-heroes/web-design-development.webp', {
     title: "تصميم مواقع ومتاجر إلكترونية", navLabel: 'تصميم المواقع', eyebrow: 'شركة تصميم مواقع في 6 أكتوبر والجيزة',
@@ -269,8 +315,10 @@ export const publicServiceCatalog = [
     faq: [['هل تنفذون متجرًا إلكترونيًا كاملًا؟', 'نعم، ويحدد النطاق تفاصيل الكتالوج والطلبات والدفع والشحن والمخزون والصلاحيات المطلوبة لإدارة المتجر.'], ['كم تكلفة تصميم وإنشاء موقع إلكتروني؟', 'تتحدد التكلفة بعد معرفة نوع الموقع وعدد الصفحات واللغات والوظائف والتكاملات والمحتوى المطلوب، ثم نقدم نطاقًا وعرض سعر واضحين قبل التنفيذ.'], ['هل أستطيع تعديل محتوى الموقع بنفسي؟', 'يمكن توفير لوحة إدارة وتدريب على تحديث المحتوى والمنتجات وفق التقنية والنطاق المتفق عليهما.'], ['هل تشمل الخدمة الاستضافة وتحسين محركات البحث؟', 'نساعد في اختيار وربط الدومين والاستضافة، وننفذ التهيئة التقنية والأساسية للـSEO. تكاليف الخدمات الخارجية والعمل المستمر على المحتوى أو المنافسة توضح بشكل مستقل.']],
     seoTitle: 'شركة تصميم مواقع في 6 أكتوبر والجيزة', metaDescription: 'تصميم وإنشاء مواقع شركات ومتاجر إلكترونية سريعة ومتوافقة مع الموبايل ومحركات البحث في 6 أكتوبر والجيزة. شاهد أعمالنا واطلب عرض سعر.', keywords: ['شركة تصميم مواقع في 6 أكتوبر', 'تصميم مواقع في الجيزة', 'إنشاء موقع إلكتروني', 'تصميم مواقع شركات', 'برمجة مواقع', 'تصميم متجر إلكتروني', 'شركة برمجة مواقع', 'تصميم UI/UX'],
   }, {
+    action: "Request a website estimate",
+    pageHeading: "Websites, online stores and campaign landing pages",
     title: "Website and Online Store Development", navLabel: 'Web Design', eyebrow: 'A web design agency in 6th of October, Giza',
-    heroSummary: "We design and build mobile-friendly company sites and online stores. Pages, features, administration and integrations are agreed before development.", cardSummary: "Mobile-friendly company websites and online stores.",
+    heroSummary: "Commission a company website, ecommerce store or landing page in Egypt. Compare options for mobile design, content management, checkout and launch support.", cardSummary: "Mobile-friendly company websites and online stores.",
     heroAlt: 'A responsive website displayed on desktop and mobile screens.',
     deliverables: ["Site structure and responsive design","Pages and dashboard by scope","Store, payments and shipping when agreed","Testing, handover and basic technical SEO setup"],
     suitableFor: ['Company websites', 'Online stores', 'Campaign landing pages', 'Content and service platforms'],
@@ -283,8 +331,15 @@ export const publicServiceCatalog = [
         { title: 'Landing page', text: 'Best for one campaign or offer with a focused action such as registration, purchase or enquiry.' },
       ],
     },
-    faq: [['Do you build complete online stores?', 'Yes. The scope defines the catalog, orders, payments, shipping, inventory and administration required for the store.'], ['How much does website design and development cost?', 'Cost is defined after clarifying the website type, page count, languages, features, integrations and content needs. We then provide a written scope and quotation before development.'], ['Can I update the website myself?', 'A content management dashboard and training can be included based on the agreed technology and project scope.'], ['Are hosting and SEO included?', 'We can help select and connect the domain and hosting, and we implement technical and foundational SEO. Third-party costs and ongoing content or competitive SEO work are listed separately.']],
-    seoTitle: 'Web Design Agency in 6th of October, Giza', metaDescription: 'Company website and e-commerce design in 6th of October, Giza. Fast, mobile-friendly builds with technical SEO, clear scope and verified work.', keywords: ['web design agency 6th of October', 'web development Giza', 'company website design Egypt', 'ecommerce website development', 'website design company', 'responsive UI UX', 'technical SEO website'],
+    faq: [
+      ['Do you build complete online stores?', 'Yes. The scope defines the catalog, orders, payments, shipping, inventory and administration required for the store.'],
+      ['How much does website design and development cost?', 'Cost is defined after clarifying the website type, page count, languages, features, integrations and content needs. We then provide a written scope and quotation before development.'],
+      ['Can I update the website myself?', 'A content management dashboard and training can be included based on the agreed technology and project scope.'],
+      ['Are hosting and SEO included?', 'We can help select and connect the domain and hosting, and we implement technical and foundational SEO. Third-party costs and ongoing content or competitive SEO work are listed separately.'],
+      ["Does my business need a website, a store or a landing page?","Choose a company website to explain services and generate enquiries, a store to manage products and orders, or a landing page for one campaign action. The choice determines the navigation, content and integrations the build needs."],
+      ["What should be included in the quote?","List pages, languages, content responsibilities, payment or shipping requirements, training and post-launch support. Ask for domain and hosting costs separately."],
+    ],
+    seoTitle: "Website & Ecommerce Design in Egypt", metaDescription: "Commission a company website, ecommerce store or landing page in Egypt. Compare options for mobile design, content management, checkout and launch support.", keywords: ['web design agency 6th of October', 'web development Giza', 'company website design Egypt', 'ecommerce website development', 'website design company', 'responsive UI UX', 'technical SEO website'],
   }),
   entry('software-development', 'software', 'Code2', 'digital', ['web'], '/service-heroes/software-development.webp', {
     title: "تطوير البرامج والتطبيقات", navLabel: 'تطوير البرامج', eyebrow: 'نظام مبني على طريقة عملك',
@@ -295,13 +350,21 @@ export const publicServiceCatalog = [
     faq: [['هل تطورون نظامًا من الصفر؟', 'نعم، بعد تحليل العمليات وتحديد الأولويات والمراحل.'], ['كيف أتابع التنفيذ؟', 'نقسم العمل إلى مراحل ومخرجات قابلة للمراجعة قبل الانتقال للمرحلة التالية.'], ['هل تقدمون صيانة؟', 'يحدد عرض المشروع فترة الضمان والدعم والتطوير اللاحق.']],
     seoTitle: 'شركة برمجة وتطوير أنظمة ERP وCRM في الجيزة', metaDescription: 'تطوير تطبيقات ويب وموبايل وبرامج إدارة وأنظمة ERP وCRM مخصصة للشركات في الجيزة ومصر.', keywords: ['برمجة تطبيقات موبايل', 'تطوير تطبيقات ويب', 'أنظمة ERP وCRM', 'برامج حسب الطلب'],
   }, {
+    action: "Scope a software project",
+    pageHeading: "Custom web apps, mobile apps and business systems",
     title: "Custom Software Development", navLabel: 'Software Development', eyebrow: 'Software shaped around your operation',
-    heroSummary: "We build web and mobile apps and management systems around your workflow. Requirements, development stages and deliverables are agreed first.", cardSummary: "Apps and management systems built for your workflow.",
+    heroSummary: "Build software around your company’s workflow. Scope a CRM, ERP module, customer portal or mobile app, from requirements and user roles to testing and training.", cardSummary: "Apps and management systems built for your workflow.",
     heroAlt: 'A 3D connected software system with dashboard modules, database, mobile app and server.',
     deliverables: ["Requirements and permissions analysis","Interface design and agreed feature development","Testing, launch and training","Ongoing support by agreement"],
     suitableFor: ['ERP and CRM systems', 'Client portals', 'Web and mobile apps', 'Custom internal tools'],
-    faq: [['Can you build a system from scratch?', 'Yes, after mapping operations, priorities and delivery phases.'], ['How is progress reviewed?', 'Work is divided into reviewable stages and outputs.'], ['Do you provide maintenance?', 'The proposal defines warranty, support and future development.']],
-    seoTitle: 'Custom Software, ERP and CRM Development in Egypt', metaDescription: 'Custom web and mobile apps, company management software, ERP and CRM systems designed around Egyptian business workflows.', keywords: ['mobile app development', 'web application development', 'ERP CRM systems', 'custom software'],
+    faq: [
+      ['Can you build a system from scratch?', 'Yes, after mapping operations, priorities and delivery phases.'],
+      ['How is progress reviewed?', 'Work is divided into reviewable stages and outputs.'],
+      ['Do you provide maintenance?', 'The proposal defines warranty, support and future development.'],
+      ["When does a business need custom software?","Consider a custom system when staff repeatedly copy data between tools, approvals are hard to track or different teams need different access to the same records. Document one workflow, its users and its exceptions before choosing features."],
+      ["Can we start with one workflow?","Define a first release around a single outcome, such as tracking customer requests. Agree on acceptance checks and integrations before planning later modules."],
+    ],
+    seoTitle: "Custom Software, CRM & App Development in Egypt", metaDescription: "Build software around your company’s workflow. Scope a CRM, ERP module, customer portal or mobile app, from requirements and user roles to testing and training.", keywords: ['mobile app development', 'web application development', 'ERP CRM systems', 'custom software'],
   }),
   entry('ai-video-production', 'ai_video', 'WandSparkles', 'digital', ['video'], '/service-heroes/ai-video-production.webp', {
     title: "إنتاج فيديو بالذكاء الاصطناعي", navLabel: 'فيديو الذكاء الاصطناعي', eyebrow: 'خيال أوسع دون فقدان الهدف',
@@ -312,13 +375,21 @@ export const publicServiceCatalog = [
     faq: [['هل كل الفيديو مولد بالذكاء الاصطناعي؟', 'قد يكون مولدًا بالكامل أو مزيجًا من تصوير وتصميم وAI حسب الهدف.'], ['هل يمكن استخدام أفاتار؟', 'نعم، بعد تحديد الشكل والصوت وحقوق الاستخدام المناسبة.'], ['كيف تحافظون على الاتساق؟', 'نعتمد أسلوبًا مرجعيًا ونراجع المشاهد والمونتاج بشريًا قبل التسليم.']],
     seoTitle: 'إنتاج فيديو بالذكاء الاصطناعي في مصر', metaDescription: 'إنتاج فيديو إعلاني بالذكاء الاصطناعي وأفاتار رقمي وتعليق صوتي في مصر، مع معالجة إبداعية ومراجعة بشرية.', keywords: ['صناعة فيديو بالذكاء الاصطناعي', 'فيديو إعلاني AI', 'أفاتار رقمي', 'تعليق صوتي AI'],
   }, {
+    action: "Discuss an AI video concept",
+    pageHeading: "AI-assisted video production for advertising",
     title: "AI Video Production", navLabel: 'AI Video', eyebrow: 'A wider visual canvas with a clear purpose',
-    heroSummary: "We produce ads and product explainers with AI tools, editing and human review. Avatars or voiceovers are included when agreed for the project.", cardSummary: "AI-assisted ads and product explainer videos.",
+    heroSummary: "Turn an approved concept into an AI-assisted product film or ad. Review storyboards, generated scenes and human edits before preparing versions for each channel.", cardSummary: "AI-assisted ads and product explainer videos.",
     heroAlt: 'A 3D AI video production scene with synthetic avatar, cinematic frames and editing timeline.',
     deliverables: ["Concept and script by agreement","Generated scenes or avatar when needed","Editing and human review","Final versions in agreed formats"],
     suitableFor: ['Concept advertising', 'Product and service explainers', 'Digital presenters and avatars', 'Multi-language content'],
-    faq: [['Is the whole video AI-generated?', 'It may be fully generated or combine filming, design and AI based on the objective.'], ['Can we use a digital avatar?', 'Yes, after agreeing on appearance, voice and usage rights.'], ['How do you keep it consistent?', 'We approve a reference style and manually review scenes and the final edit.']],
-    seoTitle: 'AI Video Production Agency in Egypt', metaDescription: 'AI commercial video, digital avatars, voiceover and product content in Egypt with creative direction and human quality review.', keywords: ['AI video production', 'AI commercial video', 'digital avatar', 'AI voiceover'],
+    faq: [
+      ['Is the whole video AI-generated?', 'It may be fully generated or combine filming, design and AI based on the objective.'],
+      ['Can we use a digital avatar?', 'Yes, after agreeing on appearance, voice and usage rights.'],
+      ['How do you keep it consistent?', 'We approve a reference style and manually review scenes and the final edit.'],
+      ["When is AI suitable for a product video?","AI can help visualize a setting or concept that would be difficult to film. When exact packaging, proportions or product operation matter, use approved product references or filmed footage and check the result before release."],
+      ["How is the final film reviewed?","Approve the storyboard and visual direction first. Review scenes for consistency with the product, then check the edit, sound and final versions for each platform."],
+    ],
+    seoTitle: "AI Video Production for Ads & Product Films in Egypt", metaDescription: "Turn an approved concept into an AI-assisted product film or ad. Review storyboards, generated scenes and human edits before preparing versions for each channel.", keywords: ['AI video production', 'AI commercial video', 'digital avatar', 'AI voiceover'],
   }),
 ];
 

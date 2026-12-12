@@ -6,8 +6,8 @@ export const goldHeroCopy = {
     primary: 'ابدأ مشروعك', secondary: 'شاهد أعمالنا',
   },
   en: {
-    title1: 'We create your content and grow your', title2: 'presence.',
-    subtitle: 'Visual production, digital marketing, websites and applications.',
+    title1: 'Media production and digital services', title2: 'in Egypt',
+    subtitle: 'Multi Task Agency produces business videos, manages social content and builds websites and software from 6th of October City. Explore services and recent work.',
     location: 'From 6th of October City to your customers everywhere',
     primary: 'Start your project', secondary: 'See our work',
   },

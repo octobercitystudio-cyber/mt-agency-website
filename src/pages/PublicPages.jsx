@@ -1,3 +1,5 @@
+import { englishPages } from '../seo/englishPages';
+import EnglishPageQuestions from '../components/EnglishPageQuestions';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
@@ -48,7 +50,7 @@ export function ServicesIndexPage() {
   };
   return <main id="main-content" className="public-page reference-page reference-services">
     <SEO title={isEnglish ? 'Production, Marketing and Technology Services' : 'خدمات الإنتاج والتسويق والتقنية'} description={copy.summary} url="/services" section="services" />
-    <PageHero eyebrow={copy.eyebrow} title={copy.title} summary={copy.summary} image="/brand/gold/services/commercial-video-production.webp" imageAlt={isEnglish ? 'Illustration of a commercial filming setup' : 'صورة توضيحية لتجهيزات تصوير الإعلانات'} />
+    <PageHero eyebrow={copy.eyebrow} title={isEnglish ? englishPages['/services/'].heading : copy.title} summary={isEnglish ? englishPages['/services/'].description : copy.summary} image="/brand/gold/services/commercial-video-production.webp" imageAlt={isEnglish ? 'Illustration of a commercial filming setup' : 'صورة توضيحية لتجهيزات تصوير الإعلانات'} />
     <section className="public-service-index container" aria-label={copy.intro}>
       {publicServiceGroups.map(group => <div className={`public-service-group reference-service-group reference-service-group--${group.id}`} key={group.id}><h3>{isEnglish ? group.en : group.ar}</h3><div>
         {publicServiceCatalog.filter(service => service.group === group.id).map((service) => { const Icon = icons[service.icon] || Sparkles; const localized = isEnglish ? service.en : service.ar; const serviceNumber = publicServiceCatalog.indexOf(service) + 1; return <Link className="public-service-row" to={publicPath(`/services/${service.slug}`, isEnglish)} key={service.slug}>
@@ -57,6 +59,7 @@ export function ServicesIndexPage() {
       </div></div>)}
     </section>
     <section className="public-inline-cta container"><div><span>{copy.cta}</span><h2>{copy.ctaText}</h2></div><Link to={publicPath('/contact', isEnglish)} className="public-solid-button">{copy.contact}<DirectionArrow isEnglish={isEnglish}/></Link></section>
+    {isEnglish && <EnglishPageQuestions path="/services/" />}
   </main>;
 }
 
@@ -72,10 +75,11 @@ export function AboutPage() {
     difference: 'طريقة عملنا', values: ['نطاق واضح قبل التنفيذ', 'مخرجات ومراحل مراجعة متفق عليها', 'لوحة عميل لمتابعة الحجوزات والمشروعات'], cta: 'استكشف الخدمات',
   };
   const schema = { '@context': 'https://schema.org', '@type': 'AboutPage', name: copy.title, description: copy.summary, url: publicUrl('/about', isEnglish), about: { '@id': organizationId } };
-  return <main id="main-content" className="public-page reference-page reference-about"><SEO title={isEnglish ? 'About Multi Task Agency' : 'عن Multi Task Agency'} description={copy.summary} url="/about" section="about" schema={schema}/><PageHero eyebrow={copy.eyebrow} title={copy.title} summary={copy.summary} image="/brand/gold/services/ai-video-production.webp" imageAlt={isEnglish ? 'Illustrative content production workspace' : 'صورة توضيحية لمساحة إنتاج المحتوى'} />
+  return <main id="main-content" className="public-page reference-page reference-about"><SEO title={isEnglish ? 'About Multi Task Agency' : 'عن Multi Task Agency'} description={copy.summary} url="/about" section="about" schema={schema}/><PageHero eyebrow={copy.eyebrow} title={isEnglish ? englishPages['/about/'].heading : copy.title} summary={isEnglish ? englishPages['/about/'].description : copy.summary} image="/brand/gold/services/ai-video-production.webp" imageAlt={isEnglish ? 'Illustrative content production workspace' : 'صورة توضيحية لمساحة إنتاج المحتوى'} />
     <section className="public-about-story reference-glass container"><div><span className="public-section-number">01</span><h2>{isEnglish ? 'What we do' : 'ماذا نقدم'}</h2><p>{copy.story}</p></div></section>
     <section className="public-about-difference"><div className="container"><div className="public-section-heading"><span>02</span><h2>{copy.difference}</h2></div><div className="public-principles">{copy.values.map((value, index) => <article key={value}><span>{String(index + 1).padStart(2, '0')}</span><h3>{value}</h3></article>)}</div></div></section>
     <section className="public-inline-cta container"><div><h2>{isEnglish ? 'See what we offer' : 'اطّلع على خدماتنا'}</h2></div><Link to={publicPath('/services', isEnglish)} className="public-solid-button">{copy.cta}<DirectionArrow isEnglish={isEnglish}/></Link></section>
+    {isEnglish && <EnglishPageQuestions path="/about/" />}
   </main>;
 }
 
@@ -84,12 +88,12 @@ export function ContactPage() {
   const requestedSlug = new URLSearchParams(location.search).get('service') || location.state?.service || ''; const initialService = getPublicService(requestedSlug) ? requestedSlug : '';
   const [service, setService] = useState(initialService); const contact = siteData.contact || {}; const receivingEmail = siteData.formSettings?.receivingEmail || contact.email || 'info@multitaskagency.com';
   const primaryPhone = normalizeCompanyPhone(contact.phone); const secondaryPhone = normalizeCompanyPhone(contact.phone2);
-  const copy = isEnglish ? { home: 'Home', eyebrow: 'Contact', title: 'Contact us', summary: 'Call us or send your project details.', address: 'Studio address', primary: 'Primary phone', secondary: 'Secondary phone', emailLabel: 'Email', form: 'Project inquiry', name: 'Name', email: 'Email', phone: 'Phone', choose: 'Choose a service', message: 'What are you planning?', send: 'Prepare email', map: 'Studio location' } : { home: 'الرئيسية', eyebrow: 'تواصل', title: 'تواصل معنا', summary: 'اتصل بنا أو أرسل تفاصيل مشروعك.', address: 'عنوان الاستديو', primary: 'الهاتف الرئيسي', secondary: 'هاتف إضافي', emailLabel: 'البريد الإلكتروني', form: 'استفسار عن مشروع', name: 'الاسم', email: 'البريد الإلكتروني', phone: 'رقم الهاتف', choose: 'اختر الخدمة', message: 'ما الذي تخطط له؟', send: 'تجهيز الرسالة', map: 'موقع الاستديو' };
+  const copy = isEnglish ? { home: 'Home', eyebrow: 'Contact', title: 'Contact us', summary: 'Call us or send your project details.', address: 'Agency office', primary: 'Primary phone', secondary: 'Secondary phone', emailLabel: 'Email', form: 'Project inquiry', name: 'Name', email: 'Email', phone: 'Phone', choose: 'Choose a service', message: 'What are you planning?', send: 'Prepare email', map: 'Agency office location' } : { home: 'الرئيسية', eyebrow: 'تواصل', title: 'تواصل معنا', summary: 'اتصل بنا أو أرسل تفاصيل مشروعك.', address: 'عنوان الاستديو', primary: 'الهاتف الرئيسي', secondary: 'هاتف إضافي', emailLabel: 'البريد الإلكتروني', form: 'استفسار عن مشروع', name: 'الاسم', email: 'البريد الإلكتروني', phone: 'رقم الهاتف', choose: 'اختر الخدمة', message: 'ما الذي تخطط له؟', send: 'تجهيز الرسالة', map: 'موقع الاستديو' };
   const submit = event => { event.preventDefault(); const form = new FormData(event.currentTarget); const selected = getPublicService(form.get('Service')); const subject = isEnglish ? `Project inquiry — ${selected?.en.title || siteIdentity.name}` : `استفسار مشروع — ${selected?.ar.title || siteIdentity.name}`; const body = [`${copy.name}: ${form.get('Name')}`, `${copy.email}: ${form.get('Email')}`, `${copy.phone}: ${form.get('Phone') || '-'}`, `${copy.choose}: ${selected ? (isEnglish ? selected.en.title : selected.ar.title) : '-'}`, '', String(form.get('Message') || '')].join('\n'); window.location.href = `mailto:${encodeURIComponent(receivingEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; };
   const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name: copy.title, description: copy.summary, url: publicUrl('/contact', isEnglish), mainEntity: { '@id': organizationId } };
   return <main id="main-content" className="public-page public-contact-page reference-page reference-contact"><SEO title={isEnglish ? 'Contact Multi Task Agency in 6th of October' : 'تواصل مع Multi Task Agency في 6 أكتوبر'} description={copy.summary} url="/contact" schema={schema}/>
     <nav className="public-breadcrumb container" aria-label={isEnglish ? 'Breadcrumb' : 'مسار الصفحة'}><Link to={publicPath('/', isEnglish)}>{copy.home}</Link><CrumbArrow isEnglish={isEnglish}/><span aria-current="page">{isEnglish ? 'Contact' : 'تواصل معنا'}</span></nav>
-    <PageHero className="public-contact-hero" eyebrow={copy.eyebrow} title={copy.title} summary={copy.summary} showMark={false}/>
+    <PageHero className="public-contact-hero" eyebrow={copy.eyebrow} title={isEnglish ? englishPages['/contact/'].heading : copy.title} summary={isEnglish ? englishPages['/contact/'].description : copy.summary} showMark={false}/>
     <section className="public-contact-workspace reference-contact-layout container">
     <aside className="public-contact-info reference-contact-panel" aria-label={isEnglish ? 'Company contact information' : 'بيانات التواصل مع الشركة'}>
       {contact.address && <a className="public-contact-info__item" href="#contact-map"><MapPin aria-hidden="true"/><span><small>{copy.address}</small><strong>{isEnglish ? contact.addressEn : contact.address}</strong></span></a>}
@@ -103,6 +107,7 @@ export function ContactPage() {
 
     </section>
       <aside id="contact-map" className="public-contact-map-card reference-glass container"><header><MapPin aria-hidden="true"/><h2>{copy.map}</h2></header><iframe src="https://maps.google.com/maps?q=Multi%20Task%20Studio&t=&z=15&ie=UTF8&iwloc=&output=embed" title={isEnglish ? 'Multi Task Agency studio location' : 'موقع استديو Multi Task Agency'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></aside>
+    {isEnglish && <EnglishPageQuestions path="/contact/" />}
   </main>;
 }
 
@@ -110,8 +115,9 @@ export function PortfolioPage() {
   const { i18n } = useTranslation(); const isEnglish = String(i18n.language).startsWith('en'); const { siteData } = useData(); const categories = siteData.portfolioCategories || []; const [filter, setFilter] = useState('all');
   const items = useMemo(() => filter === 'all' ? (siteData.portfolio || []) : (siteData.portfolio || []).filter(item => item.category === filter), [filter, siteData.portfolio]);
   const summary = isEnglish ? 'Selected projects in video, design and digital work.' : 'مشروعات مختارة في الفيديو والتصميم والعمل الرقمي.';
-  return <main id="main-content" className="public-page reference-page reference-portfolio"><SEO title={isEnglish ? 'Multi Task Agency Portfolio' : 'نماذج أعمال Multi Task Agency'} description={summary} url="/portfolio" section="portfolio"/><PageHero eyebrow={isEnglish ? 'Portfolio' : 'أعمالنا'} title={isEnglish ? 'Selected work' : 'نماذج أعمالنا'} summary={summary} index="▶"/>
+  return <main id="main-content" className="public-page reference-page reference-portfolio"><SEO title={isEnglish ? 'Multi Task Agency Portfolio' : 'نماذج أعمال Multi Task Agency'} description={summary} url="/portfolio" section="portfolio"/><PageHero eyebrow={isEnglish ? 'Portfolio' : 'أعمالنا'} title={isEnglish ? englishPages['/portfolio/'].heading : 'نماذج أعمالنا'} summary={isEnglish ? englishPages['/portfolio/'].description : summary} index="▶"/>
     <section className="public-portfolio-page container"><div className="public-filter-bar" aria-label={isEnglish ? 'Portfolio filters' : 'تصنيفات الأعمال'}><button className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>{isEnglish ? 'All work' : 'كل الأعمال'}</button>{categories.map(category => <button key={category.id} className={filter === category.id ? 'active' : ''} onClick={() => setFilter(category.id)}>{isEnglish ? category.nameEn : category.nameAr}</button>)}</div><PublicPortfolioGrid items={items} categories={categories} isEnglish={isEnglish} emptyTitle={isEnglish ? 'No work in this filter yet' : 'لا توجد أعمال في هذا التصنيف بعد'} emptyText={isEnglish ? 'Choose another category or discuss a relevant project.' : 'اختر تصنيفًا آخر أو ناقش معنا مشروعًا مناسبًا.'}/></section>
+    {isEnglish && <EnglishPageQuestions path="/portfolio/" />}
   </main>;
 }
 
@@ -122,10 +128,15 @@ export function StudiosPage() {
   const firstPhoto = siteData.studio?.october?.[0] || STUDIO_GALLERIES.october[0];
   const summary = isEnglish ? 'View our October, Lebanon Square and New Cairo studios.' : 'تعرّف على استديوهات أكتوبر وميدان لبنان والقاهرة الجديدة.';
   return <main id="main-content" className="public-page reference-page reference-studios"><SEO title={isEnglish ? 'Professional Studios in 6th of October' : 'استديوهات تصوير في 6 أكتوبر'} description={summary} url="/studios" section="studio"/>
-    <PageHero eyebrow={isEnglish ? 'Studios' : 'الاستديوهات'} title={isEnglish ? 'Choose your studio' : 'اختر الاستديو المناسب'} summary={summary} image={firstPhoto.url || STUDIO_GALLERIES.october[0].url} imageAlt={(isEnglish ? firstPhoto.altEn : firstPhoto.alt) || (isEnglish ? 'October Studio' : 'استديو أكتوبر')}/>
-    <section className="reference-studio-locations container" aria-label={isEnglish ? 'Studios' : 'الاستديوهات'}>{tabs.map(tab => <a key={tab.id} href="#studio" className={`reference-studio-location reference-glass${activeStudio === tab.id ? ' is-selected' : ''}`} onClick={event => { event.preventDefault(); setActiveStudio(tab.id); document.getElementById('studio')?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }}><MapPin aria-hidden="true"/><h2>{isEnglish ? tab.nameEn : tab.nameAr}</h2><ChevronDown aria-hidden="true"/></a>)}</section>
-    <Suspense fallback={<div className="public-section-loading" role="status">{isEnglish ? 'Loading studios…' : 'جاري تحميل الاستديوهات…'}</div>}><StudioShowcase selectedCategory={activeStudio} onCategoryChange={setActiveStudio}/></Suspense>
+    <PageHero eyebrow={isEnglish ? 'Studios' : 'الاستديوهات'} title={isEnglish ? englishPages['/studios/'].heading : 'اختر الاستديو المناسب'} summary={isEnglish ? englishPages['/studios/'].description : summary} image={firstPhoto.url || STUDIO_GALLERIES.october[0].url} imageAlt={(isEnglish ? firstPhoto.altEn : firstPhoto.alt) || (isEnglish ? 'October Studio' : 'استديو أكتوبر')}/>
+    {isEnglish ? <section className="reference-studio-locations container" aria-label="Studio booking options">
+      <Link className="reference-studio-location reference-glass" to="/en/services/studio-content-production/"><h2>Course filming in 6th of October City</h2></Link>
+      <Link className="reference-studio-location reference-glass" to="/en/services/podcast-production/"><h2>Podcast filming in Fifth Settlement</h2></Link>
+    </section> : <><section className="reference-studio-locations container" aria-label={isEnglish ? 'Studios' : 'الاستديوهات'}>{tabs.map(tab => <a key={tab.id} href="#studio" className={`reference-studio-location reference-glass${activeStudio === tab.id ? ' is-selected' : ''}`} onClick={event => { event.preventDefault(); setActiveStudio(tab.id); document.getElementById('studio')?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }}><MapPin aria-hidden="true"/><h2>{isEnglish ? tab.nameEn : tab.nameAr}</h2><ChevronDown aria-hidden="true"/></a>)}</section>
+    <Suspense fallback={<div className="public-section-loading" role="status">{isEnglish ? 'Loading studios…' : 'جاري تحميل الاستديوهات…'}</div>}><StudioShowcase selectedCategory={activeStudio} onCategoryChange={setActiveStudio}/></Suspense></>}
+
     <section className="public-inline-cta reference-studio-cta container"><img src={EDUCATIONAL_BOOKING_IMAGE.url} alt={isEnglish ? EDUCATIONAL_BOOKING_IMAGE.altEn : EDUCATIONAL_BOOKING_IMAGE.alt} width="1600" height="900" loading="lazy" decoding="async"/><div><h2>{isEnglish ? 'Tell us your session needs' : 'احكِ لنا تفاصيل جلستك'}</h2><Link to={publicPath('/contact?service=studio-content-production', isEnglish)} className="public-solid-button">{isEnglish ? 'Ask about availability' : 'اسأل عن المواعيد'}<DirectionArrow isEnglish={isEnglish}/></Link></div></section>
+    {isEnglish && <EnglishPageQuestions path="/studios/" />}
   </main>;
 }
 

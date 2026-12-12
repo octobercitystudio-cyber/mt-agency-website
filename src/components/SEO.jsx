@@ -1,3 +1,5 @@
+import { englishPages } from '../seo/englishPages';
+import { englishPageSchema } from '../seo/englishPageSchema';
 import { useLayoutEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
@@ -16,17 +18,25 @@ const SEO = ({ title, description, url = '', section = 'home', schema, image, no
   const siteName = siteIdentity.name;
   const fallbackTitle = (isEn ? sectionSeo.titleEn : sectionSeo.titleAr) || `${siteName} | ${isEn ? 'We Drive Impact' : 'نصنع التأثير'}`;
   const fallbackDescription = (isEn ? sectionSeo.descEn : sectionSeo.descAr) || (isEn ? 'Media production, digital marketing and technology services from 6th of October City, Giza.' : 'إنتاج إعلامي وتسويق رقمي وحلول تقنية من مدينة 6 أكتوبر، الجيزة.');
-  const finalTitle = title ? formatPageTitle(title) : fallbackTitle;
   const path = url ? (String(url).startsWith('/') ? String(url) : `/${url}`) : '/';
   const canonicalPath = localizePublicPath(path, isEn ? 'en' : 'ar');
   const pageKey = stripPublicLocale(canonicalPath).split(/[?#]/)[0];
-  const finalDescription = publicPageDescriptions[pageKey]?.[isEn ? 'en' : 'ar'] || description || fallbackDescription;
+  const pageCopy = isEn && englishPages[pageKey];
+  const finalTitle = pageCopy ? formatPageTitle(pageCopy.title) : title ? formatPageTitle(title) : fallbackTitle;
+  const finalDescription = pageCopy?.description || publicPageDescriptions[pageKey]?.[isEn ? 'en' : 'ar'] || description || fallbackDescription;
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
   const arabicUrl = `${SITE_URL}${localizePublicPath(path, 'ar')}`;
   const englishUrl = `${SITE_URL}${localizePublicPath(path, 'en')}`;
   const defaultUrl = path === '/' ? `${SITE_URL}/` : arabicUrl;
   const socialImage = image || globalSeo.defaultImage || siteIdentity.logo;
   const schemas = (Array.isArray(schema) ? schema : schema ? [schema] : []).filter(Boolean);
+
+  if (isEn && !noIndex && (pageCopy || pageKey.startsWith('/services/'))) {
+    const node = { '@context': 'https://schema.org', ...englishPageSchema(pageKey, canonicalUrl, pageCopy?.title || title, finalDescription) };
+    const existing = schemas.findIndex(item => item['@type'] === node['@type']);
+    if (existing >= 0) schemas[existing] = { ...schemas[existing], ...node };
+    else schemas.push(node);
+  }
 
   useLayoutEffect(() => { releasePrerenderMetadata(); }, []);
 
